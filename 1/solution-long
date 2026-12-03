@@ -1,0 +1,22 @@
+#!/usr/bin/env perl
+use v5.36;
+
+my %count;
+
+# read from args or stdin
+while (my $line = <>) {
+    chomp $line;           # I heard somewhere that chomp is dead, will need to research
+    $line =~ s/^\s+|\s+$//g;
+    # $line =~ s/\R$//;    # use this instead? apparently \R is unicode-aware
+    next unless length $line;
+    $count{$line}++;
+}
+
+my @top = sort { $count{$b} <=> $count{$a} || $a <=> $b } keys %count;
+
+die "error: need at least 3 unique numbers in the input. \n" if @top < 3;
+
+my $product = $top[0] * $top[1] * $top[2];
+
+print "Top 3: $top[0], $top[1], $top[2]\n";
+print "Product: $product\n";

@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+# technically a one-liner,
+# split up into multiple lines for
+# "readability"'s sake
+
+perl -lne '
+    $count{$_}++;
+    END {
+        my @top = sort { $count{$b} <=> $count{$a} || $a <=> $b } keys %count;
+        print $top[0] * $top[1] * $top[2];
+    }
+    ' input.txt
+
+# here's what it looks like on one line
+#perl -lne '$count{$_}++ END {my @top = sort { $count{$b} <=> $count{$a} || $a <=> $b } keys %count;print $top[0] * $top[1] * $top[2];}' input.txt
